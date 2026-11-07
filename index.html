@@ -11,11 +11,7 @@
             --fg: #00ff00;
             --fg-dim: #00aa00;
         }
-
-        * {
-            box-sizing: border-box;
-        }
-
+        * { box-sizing: border-box; }
         body {
             background-color: var(--bg);
             color: var(--fg);
@@ -26,65 +22,18 @@
             margin: 0 auto;
             padding: 2rem 1rem;
         }
-
-        header {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        h1 {
-            color: var(--fg);
-            box-shadow: 0 0 20px #00ff00;
-            font-size: 1.6em;
-            margin: 0;
-        }
-
-        h2 {
-            color: var(--fg);
-            font-size: 1.2em;
-            margin-top: 2.5rem;
-            border-bottom: 1px dashed var(--fg-dim);
-            padding-bottom: 0.3em;
-        }
-
-        a {
-            color: var(--fg);
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
-
-        a:hover {
-            background: var(--fg);
-            color: var(--bg);
-            text-decoration: none;
-        }
-
-        ul {
-            padding-left: 1.2em;
-        }
-
-        li {
-            margin-bottom: 0.5em;
-        }
-
-        strong {
-            color: var(--fg);
-        }
-
-        .repo-desc {
-            color: var(--fg-dim);
-        }
-
-        footer {
-            margin-top: 3rem;
-            padding-top: 1rem;
-            border-top: 1px dashed var(--fg-dim);
-            font-size: 0.85em;
-            text-align: center;
-            opacity: 0.7;
-        }
-
-        /* ---------- Linux 终端样式区块 ---------- */
+        header { text-align: center; margin-bottom: 2rem; }
+        h1 { color: var(--fg); box-shadow: 0 0 20px #00ff00; font-size: 1.6em; margin: 0; }
+        h2 { color: var(--fg); font-size: 1.2em; margin-top: 2.5rem; border-bottom: 1px dashed var(--fg-dim); padding-bottom: 0.3em; }
+        a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+        a:hover { background: var(--fg); color: var(--bg); text-decoration: none; }
+        ul { padding-left: 1.2em; }
+        li { margin-bottom: 0.5em; }
+        strong { color: var(--fg); }
+        .repo-desc { color: var(--fg-dim); }
+        footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px dashed var(--fg-dim); font-size: 0.85em; text-align: center; opacity: 0.7; }
+        
+        /* 终端样式 */
         .terminal {
             margin-top: 1.2rem;
             border: 1px solid var(--fg-dim);
@@ -94,80 +43,20 @@
             overflow: hidden;
             font-size: 0.9em;
             box-shadow: 0 0 12px rgba(0, 255, 0, 0.25);
-            opacity: 1; /* footer 有 opacity:0.7，这里恢复 */
+            opacity: 1;
         }
-
-        .terminal-bar {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 10px;
-            background: #1a1a1a;
-            border-bottom: 1px solid var(--fg-dim);
-        }
-
-        .terminal-bar .dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            display: inline-block;
-        }
+        .terminal-bar { display: flex; align-items: center; gap: 6px; padding: 6px 10px; background: #1a1a1a; border-bottom: 1px solid var(--fg-dim); }
+        .terminal-bar .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
         .terminal-bar .dot.red    { background: #ff5f56; }
         .terminal-bar .dot.yellow { background: #ffbd2e; }
         .terminal-bar .dot.green  { background: #27c93f; }
-
-        .terminal-bar .title {
-            margin-left: 8px;
-            color: var(--fg-dim);
-            font-size: 0.85em;
-        }
-
-        .terminal-body {
-            padding: 10px 12px;
-            color: var(--fg);
-            white-space: pre-wrap;
-            word-break: break-all;
-            max-height: 320px;
-            overflow-y: auto;
-        }
-
-        .terminal-body .prompt {
-            color: var(--fg);
-        }
-
-        /* 终端输入行 */
-        .terminal-input-line {
-            display: flex;
-            align-items: center;
-            padding: 0 12px 10px;
-            color: var(--fg);
-        }
-
-        .terminal-input-line .prompt {
-            white-space: pre;
-        }
-
-        .terminal-input {
-            flex: 1;
-            background: transparent;
-            border: none;
-            outline: none;
-            color: var(--fg);
-            font: inherit;
-            caret-color: var(--fg);
-            padding: 0;
-            margin-left: 0.3em;
-        }
-
-        @media (max-width: 480px) {
-            body {
-                font-size: 1em;
-                padding: 1.2rem 0.8rem;
-            }
-            h1 {
-                font-size: 1.3em;
-            }
-        }
+        .terminal-bar .title { margin-left: 8px; color: var(--fg-dim); font-size: 0.85em; }
+        .terminal-body { padding: 10px 12px; color: var(--fg); white-space: pre-wrap; word-break: break-all; max-height: 320px; overflow-y: auto; }
+        .terminal-body .prompt { color: var(--fg); }
+        .terminal-input-line { display: flex; align-items: center; padding: 0 12px 10px; color: var(--fg); }
+        .terminal-input-line .prompt { white-space: pre; }
+        .terminal-input { flex: 1; background: transparent; border: none; outline: none; color: var(--fg); font: inherit; caret-color: var(--fg); padding: 0; margin-left: 0.3em; }
+        @media (max-width: 480px) { body { font-size: 1em; padding: 1.2rem 0.8rem; } h1 { font-size: 1.3em; } }
     </style>
 </head>
 <body>
@@ -177,57 +66,30 @@
 
     <main>
         <p>There is my Website</p>
-
         <h2>Links</h2>
         <ul>
             <li>My GitHub: <a href="https://github.com/ZhangKunze">https://github.com/ZhangKunze</a></li>
             <li>My Codeberg: <a href="https://codeberg.org/ZKZLLPPAM">https://codeberg.org/ZKZLLPPAM</a></li>
             <li>About: <a href="about">/about</a></li>
         </ul>
-
         <h2>Download</h2>
         <p><a href="https://zhangkunze.github.io/ZhangKunze.zip">Download My Bedrock Resource Pack</a></p>
-
         <h2>My repo:</h2>
         <ul>
-            <li>
-                <strong>Zhang.bash</strong>
-                <span class="repo-desc">: A not good bash script version 1.0.</span>
-            </li>
-            <li>
-                <strong>Zhang.bash-v(version)</strong>
-                <span class="repo-desc">: A good bash script.</span>
-            </li>
-            <li>
-                <strong>nvidia-art</strong>
-                <span class="repo-desc">: A sarcasm NVIDIA Bash Script and a C Language file repo.</span>
-            </li>
-            <li>
-                <strong>teacher-art</strong>
-                <span class="repo-desc">: Our teacher is bad, the homework is very much. That like "nvidia-art".</span>
-            </li>
-            <li>
-                <strong>about_ai</strong>
-                <span class="repo-desc">: A repo of AI. It say: "AI plagiarism our code or text, we do this…".</span>
-            </li>
-            <li>
-                <strong>minecraft-not-good</strong>
-                <span class="repo-desc">: I don't know why I want to make this repo, but I don't how can remove it.</span>
-            </li>
-            <li>
-                <strong>ZhangKunze.github.io</strong>
-                <span class="repo-desc">: This repo is this website.</span>
-            </li>
+            <li><strong>Zhang.bash</strong><span class="repo-desc">: A not good bash script version 1.0.</span></li>
+            <li><strong>Zhang.bash-v(version)</strong><span class="repo-desc">: A good bash script.</span></li>
+            <li><strong>nvidia-art</strong><span class="repo-desc">: A sarcasm NVIDIA Bash Script and a C Language file repo.</span></li>
+            <li><strong>teacher-art</strong><span class="repo-desc">: Our teacher is bad, the homework is very much. That like "nvidia-art".</span></li>
+            <li><strong>about_ai</strong><span class="repo-desc">: A repo of AI. It say: "AI plagiarism our code or text, we do this…".</span></li>
+            <li><strong>minecraft-not-good</strong><span class="repo-desc">: I don't know why I want to make this repo, but I don't how can remove it.</span></li>
+            <li><strong>ZhangKunze.github.io</strong><span class="repo-desc">: This repo is this website.</span></li>
         </ul>
-
         <p>This is test.</p>
     </main>
 
     <footer>
         <div class="copyright">© Copyright 2026 Zhang Kunze. This website is on GitHub.</div>
-
         <hr style="border: none; border-top: 1px dashed var(--fg-dim); margin: 1rem 0 0;">
-
         <div class="terminal">
             <div class="terminal-bar">
                 <span class="dot red"></span>
@@ -241,7 +103,7 @@
                 <div><span class="prompt">zkzllppam@github:~$</span> uname -a</div>
                 <div>Linux zkzllppam 6.0.0-generic #1 SMP x86_64 GNU/Linux</div>
                 <div><span class="prompt">zkzllppam@github:~$</span> help</div>
-                <div>可用命令: help, whoami, date, echo, clear, about</div>
+                <div>可用命令: help, whoami, date, echo, clear, about, apiName</div>
             </div>
             <div class="terminal-input-line">
                 <span class="prompt">zkzllppam@github:~$&nbsp;</span>
@@ -256,14 +118,10 @@
         var input  = document.getElementById('termInput');
         var PROMPT = 'zkzllppam@github:~$';
 
-        // 硬编码命令表：key 是用户输入的命令，value 是输出（可以是字符串或函数）
-        var COMMANDS = {
-            'help':   '可用命令: help, whoami, date, echo, clear, about',
-            'whoami': 'zkzllppam (Zhang Kunze)',
-            'date':   function () { return new Date().toString(); },
-            'clear':  function () { output.innerHTML = ''; return ''; },
-            'about':  'ZKZLLPPAM 的个人主页。GitHub: github.com/ZhangKunze  Codeberg: codeberg.org/ZKZLLPPAM'
-        };
+        // 1. 拦截 URL 参数
+        const urlParams = new URLSearchParams(window.location.search);
+        const rawApiName = urlParams.get('apiName');
+        const format = urlParams.get('format') || 'html';
 
         function printLine(text) {
             var div = document.createElement('div');
@@ -281,13 +139,45 @@
             output.appendChild(div);
         }
 
+        // 2. 如果带有参数，模拟 API 响应
+        if (rawApiName) {
+            let decodedName = rawApiName;
+            try {
+                // 双层解码，对付你的 %2520
+                decodedName = decodeURIComponent(decodeURIComponent(rawApiName));
+            } catch(e) {}
+
+            output.innerHTML = '';
+            printPromptLine(`curl "https://zkzllppam.surge.sh/?apiName=${rawApiName}&format=${format}"`);
+
+            if (format === 'md') {
+                // MD 格式响应
+                output.innerHTML += `<div># API Response\n- Status: 200 OK\n- Decoded Name: ${decodedName}\n- Raw Parameter: ${rawApiName}</div>`;
+            } else {
+                // HTML 格式响应
+                output.innerHTML += `<div style="color:#00ff00; margin-bottom:8px;">✅ API Response Success</div>`;
+                output.innerHTML += `<div>Name: <strong>${decodedName}</strong></div>`;
+                output.innerHTML += `<div>Raw: <code>${rawApiName}</code></div>`;
+            }
+        }
+
+        // 3. 你的硬编码命令表
+        var COMMANDS = {
+            'help':   '可用命令: help, whoami, date, echo, clear, about, apiName',
+            'whoami': 'zkzllppam (Zhang Kunze)',
+            'date':   function () { return new Date().toString(); },
+            'clear':  function () { output.innerHTML = ''; return ''; },
+            'about':  'ZKZLLPPAM 的个人主页。GitHub: github.com/ZhangKunze  Codeberg: codeberg.org/ZKZLLPPAM',
+            'apiName': function() {
+                return rawApiName ? `当前 URL 请求的名字是: ${rawApiName}` : '当前 URL 没有携带 apiName 参数。';
+            }
+        };
+
         function run(raw) {
             var cmd = raw.trim();
             printPromptLine(cmd);
-
             if (cmd === '') return;
 
-            // echo 单独处理，支持带参数
             if (cmd === 'echo' || cmd.indexOf('echo ') === 0) {
                 printLine(cmd.slice(5));
                 return;
@@ -298,7 +188,6 @@
                 var res = (typeof val === 'function') ? val() : val;
                 if (res !== '') printLine(res);
             } else {
-                // 未匹配到硬编码命令，报 not found
                 printLine(cmd + ': command not found');
             }
         }
@@ -312,15 +201,11 @@
             }
         });
 
-        // 点击终端任意位置聚焦输入框
         var term = document.querySelector('.terminal');
         if (term) {
-            term.addEventListener('click', function () {
-                input.focus();
-            });
+            term.addEventListener('click', function () { input.focus(); });
         }
 
-        // 页面加载后自动聚焦
         window.addEventListener('load', function () {
             input.focus({ preventScroll: true });
             window.scrollTo(0, 0);
