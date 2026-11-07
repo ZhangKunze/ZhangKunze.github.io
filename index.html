@@ -103,7 +103,7 @@
                 <div><span class="prompt">zkzllppam@github:~$</span> uname -a</div>
                 <div>Linux zkzllppam 6.0.0-generic #1 SMP x86_64 GNU/Linux</div>
                 <div><span class="prompt">zkzllppam@github:~$</span> help</div>
-                <div>可用命令: help, whoami, date, echo, clear, about, apiName</div>
+                <div>可用命令: help, whoami, date, echo, clear, about</div>
             </div>
             <div class="terminal-input-line">
                 <span class="prompt">zkzllppam@github:~$&nbsp;</span>
@@ -114,14 +114,59 @@
 
     <script>
     (function () {
+        // ==========================================
+        // 1. 终极 API 拦截器（优先执行）
+        // ==========================================
+        const urlParams = new URLSearchParams(window.location.search);
+        const rawApiName = urlParams.get('apiName');
+
+        if (rawApiName) {
+            // 强制双层解码，扒掉 %2520 的伪装
+            let decodedName = rawApiName;
+            try {
+                decodedName = decodeURIComponent(decodeURIComponent(rawApiName));
+            } catch(e) {}
+
+            const format = urlParams.get('format') || 'text';
+
+            // 核心操作：直接摧毁整个 HTML 结构，只保留一个 <body>
+            document.documentElement.innerHTML = '<body></body>';
+            
+            // 设置全局样式，让它看起来像个真正的终端返回结果
+            document.body.style.backgroundColor = "#000";
+            document.body.style.color = "#00ff00";
+            document.body.style.fontFamily = "monospace";
+            document.body.style.padding = "20px";
+            document.body.style.fontSize = "16px";
+            document.body.style.whiteSpace = "pre-wrap";
+
+            if (format === 'json') {
+                document.body.textContent = JSON.stringify({ 
+                    status: "success", 
+                    name: decodedName, 
+                    raw: rawApiName 
+                }, null, 2);
+            } else {
+                document.body.textContent = decodedName;
+            }
+            
+            return; // 终止执行，下面的网页交互代码全都不跑了
+        }
+
+        // ==========================================
+        // 2. 正常网页终端逻辑（没带 apiName 参数才执行）
+        // ==========================================
         var output = document.getElementById('termOutput');
         var input  = document.getElementById('termInput');
         var PROMPT = 'zkzllppam@github:~$';
 
-        // 1. 拦截 URL 参数
-        const urlParams = new URLSearchParams(window.location.search);
-        const rawApiName = urlParams.get('apiName');
-        const format = urlParams.get('format') || 'html';
+        var COMMANDS = {
+            'help':   '可用命令: help, whoami, date, echo, clear, about',
+            'whoami': 'zkzllppam (Zhang Kunze)',
+            'date':   function () { return new Date().toString(); },
+            'clear':  function () { output.innerHTML = ''; return ''; },
+            'about':  'ZKZLLPPAM 的个人主页。GitHub: github.com/ZhangKunze  Codeberg: codeberg.org/ZKZLLPPAM'
+        };
 
         function printLine(text) {
             var div = document.createElement('div');
@@ -138,40 +183,6 @@
             div.appendChild(document.createTextNode(cmd));
             output.appendChild(div);
         }
-
-        // 2. 如果带有参数，模拟 API 响应
-        if (rawApiName) {
-            let decodedName = rawApiName;
-            try {
-                // 双层解码，对付你的 %2520
-                decodedName = decodeURIComponent(decodeURIComponent(rawApiName));
-            } catch(e) {}
-
-            output.innerHTML = '';
-            printPromptLine(`curl "https://zkzllppam.surge.sh/?apiName=${rawApiName}&format=${format}"`);
-
-            if (format === 'md') {
-                // MD 格式响应
-                output.innerHTML += `<div># API Response\n- Status: 200 OK\n- Decoded Name: ${decodedName}\n- Raw Parameter: ${rawApiName}</div>`;
-            } else {
-                // HTML 格式响应
-                output.innerHTML += `<div style="color:#00ff00; margin-bottom:8px;">✅ API Response Success</div>`;
-                output.innerHTML += `<div>Name: <strong>${decodedName}</strong></div>`;
-                output.innerHTML += `<div>Raw: <code>${rawApiName}</code></div>`;
-            }
-        }
-
-        // 3. 你的硬编码命令表
-        var COMMANDS = {
-            'help':   '可用命令: help, whoami, date, echo, clear, about, apiName',
-            'whoami': 'zkzllppam (Zhang Kunze)',
-            'date':   function () { return new Date().toString(); },
-            'clear':  function () { output.innerHTML = ''; return ''; },
-            'about':  'ZKZLLPPAM 的个人主页。GitHub: github.com/ZhangKunze  Codeberg: codeberg.org/ZKZLLPPAM',
-            'apiName': function() {
-                return rawApiName ? `当前 URL 请求的名字是: ${rawApiName}` : '当前 URL 没有携带 apiName 参数。';
-            }
-        };
 
         function run(raw) {
             var cmd = raw.trim();
